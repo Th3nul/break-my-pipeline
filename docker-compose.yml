@@ -1,0 +1,16 @@
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: break-pipeline-db
+    environment:
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: shop_app
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
