@@ -19,6 +19,13 @@
 - Pipeline scripts must be safe to run twice (the seed script now refuses to seed again)
 - Credentials belong in environment files, not in code
 
-**Next**
-- Day 5: window functions and EXPLAIN
-- Week 2: the order simulator
+## Completed
+
+- Practised ROW_NUMBER() and PARTITION BY.
+- Used RANK() to rank customers by order count.
+- Analysed query execution plans using EXPLAIN.
+- Measured query execution using EXPLAIN ANALYZE.
+
+## Next
+
+- Week 2: Build the automated e-commerce order simulator.
