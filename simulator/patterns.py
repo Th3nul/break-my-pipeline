@@ -29,3 +29,36 @@ def random_time(day, rng):
         second=rng.randint(0, 59),
         microsecond=0
     )
+
+
+def popularity(kind, item_id, power):
+    """A fixed popularity score for a product or customer.
+
+    The same ID always gets the same score, so best-sellers and loyal
+    customers stay the same on every run. A higher power makes the
+    difference between popular and unpopular bigger.
+    """
+    import random
+    return random.Random(f"{kind}-{item_id}").random() ** power
+
+
+def basket_size(rng):
+    """How many different products are in an order."""
+    return rng.choices([1, 2, 3, 4], weights=[50, 30, 15, 5])[0]
+
+
+def quantity(rng):
+    """How many units of one product."""
+    return rng.choices([1, 2, 3], weights=[85, 12, 3])[0]
+
+
+def pick_products(rng, products, weights, how_many):
+    """Pick different products, favouring popular ones."""
+    how_many = min(how_many, len(products))
+    chosen = {}
+
+    while len(chosen) < how_many:
+        product_id, price = rng.choices(products, weights=weights)[0]
+        chosen[product_id] = price
+
+    return list(chosen.items())
