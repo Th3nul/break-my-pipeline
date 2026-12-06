@@ -6,27 +6,44 @@ from datetime import datetime, timedelta
 
 from psycopg2.extras import execute_values
 
-from db import get_connection
-from patterns import (REFUND_DAILY_RATE, REFUND_WINDOW_DAYS, basket_size,
-                      new_order_status, orders_for_day, pick_products,
-                      popularity, quantity, random_time, status_updated_at)
+if __package__:
+    from .db import get_connection
+    from .patterns import (REFUND_DAILY_RATE, REFUND_WINDOW_DAYS, basket_size,
+                           new_order_status, orders_for_day, pick_products,
+                           popularity, quantity, random_time, status_updated_at)
+else:
+    from db import get_connection
+    from patterns import (REFUND_DAILY_RATE, REFUND_WINDOW_DAYS, basket_size,
+                          new_order_status, orders_for_day, pick_products,
+                          popularity, quantity, random_time, status_updated_at)
 
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Generate shop orders for simulated days.")
+
     parser.add_argument("--date", default=datetime.now().strftime("%Y-%m-%d"),
-                        help="Day to simulate, YYYY-MM-DD")
+                        help="Starting date to simulate, YYYY-MM-DD")
+
+    parser.add_argument("--days", type=int, default=1,
+                        help="Number of consecutive days to simulate")
+
     parser.add_argument("--orders", type=int, default=None,
                         help="Override the number of orders (default: realistic volume)")
+
     parser.add_argument("--seed", type=int, default=None,
                         help="Random seed for reproducible runs")
+
     parser.add_argument("--dry-run", action="store_true",
                         help="Show what would be created without writing to the database")
+
     parser.add_argument("--force", action="store_true",
                         help="Simulate a day even if it was already simulated (testing only)")
+
     parser.add_argument("--histogram", action="store_true",
                         help="Print orders per hour")
+
     return parser.parse_args()
+
 
 
 def build_orders(day, rng, count, customers, customer_weights, products, product_weights):
@@ -171,12 +188,21 @@ def simulate_day(conn, day, args):
             return True
 
 
+
 def main():
     args = parse_args()
-    day = datetime.strptime(args.date, "%Y-%m-%d")
+
+    if args.days < 1:
+        raise SystemExit("--days must be at least 1.")
+
+    start_day = datetime.strptime(args.date, "%Y-%m-%d")
+
     conn = get_connection()
+
     try:
-        simulate_day(conn, day, args)
+        for offset in range(args.days):
+            day = start_day + timedelta(days=offset)
+            simulate_day(conn, day, args)
     finally:
         conn.close()
 
