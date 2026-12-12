@@ -29,3 +29,38 @@
 ## Next
 
 - Week 2: Build the automated e-commerce order simulator.
+## Week 3 - Incremental Data Pipeline
+
+Completed on December 12, 2026.
+
+### Built
+
+- Separate PostgreSQL warehouse database
+- Raw, operational and analytical schemas
+- Python extraction and loading pipeline
+- Incremental watermark-based order ingestion
+- Full-refresh loading for smaller tables
+- Historical order version retention
+- Transaction rollback and failure recovery
+- Pipeline execution history
+- Concurrent execution protection
+
+### Verified
+
+- Initial load of 11,067 records
+- Duplicate prevention on repeated execution
+- Incremental refund processing
+- Historical order version retention
+- Intentional failure and successful recovery
+- 25 automated tests passing
+
+### Key Concepts
+
+- Incremental ETL
+- Watermarks and overlap windows
+- Idempotency
+- Composite primary keys
+- Transaction management
+- Advisory locks
+- Bulk insertion
+- Integration testing
