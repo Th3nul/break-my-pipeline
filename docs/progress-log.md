@@ -64,3 +64,42 @@ Completed on December 12, 2026.
 - Advisory locks
 - Bulk insertion
 - Integration testing
+
+## Week 4 - Dimensional Modeling and Airflow
+
+Completed: 2026-12-12.
+
+### Built
+
+- Analytical star schema with four dimensions and one fact table.
+- Latest-order-version selection.
+- Transactional SQL warehouse transformations.
+- Python transformation and validation modules.
+- End-to-end ETL runner.
+- Apache Airflow 2.11.0 with LocalExecutor.
+- Separate Airflow metadata database.
+- Hourly warehouse ETL DAG with retries and task dependencies.
+- Seven warehouse validation checks.
+
+### Verified
+
+- 6865 fact records and 8125 units.
+- Gross amount: 1020762.82.
+- Net revenue: 913020.94.
+- Successful scheduled and manually triggered DAG runs.
+- Transformation idempotency at business-total level.
+- Transaction rollback after intentional failure.
+- Detection and recovery from intentional warehouse corruption.
+- All 32 automated tests passed.
+
+### Challenges Resolved
+
+- Slow dependency downloads avoided by using compatible
+  dependencies already installed in the official Airflow image.
+- Initial webserver startup recovered automatically.
+- DAG discovery verified through the metadata database and UI.
+
+### Milestone
+
+Four of eight original project milestones completed
+after final repository verification and commit.

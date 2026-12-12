@@ -1,0 +1,48 @@
+x-airflow-common: &airflow-common
+  image: break-pipeline-airflow:2.11.0
+  build:
+    context: ./airflow
+    dockerfile: Dockerfile
+  environment:
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://dev:dev@db:5432/airflow_meta
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__PARALLELISM: "2"
+    AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: "1"
+    AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: "1"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__WEBSERVER__WORKERS: "1"
+    AIRFLOW__SCHEDULER__PARSING_PROCESSES: "1"
+    AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL: "30"
+    AIRFLOW__SCHEDULER__MIN_FILE_PROCESS_INTERVAL: "30"
+    AIRFLOW__WEBSERVER__SECRET_KEY: "${AIRFLOW_WEBSERVER_SECRET_KEY:-local-development-only}"
+    PYTHONPATH: /opt/project
+    DB_HOST: db
+    DB_PORT: "5432"
+    DB_USER: dev
+    DB_PASSWORD: dev
+    DB_NAME: shop_app
+    WAREHOUSE_DB_NAME: warehouse
+  volumes:
+    - ./airflow/dags:/opt/airflow/dags:ro
+    - ./pipeline:/opt/project/pipeline:ro
+    - ./sql:/opt/project/sql:ro
+    - airflow_logs:/opt/airflow/logs
+  depends_on:
+    - db
+
+services:
+  airflow-webserver:
+    <<: *airflow-common
+    command: webserver
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    restart: unless-stopped
+
+volumes:
+  airflow_logs:
