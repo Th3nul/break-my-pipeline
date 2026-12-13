@@ -103,3 +103,35 @@ Completed: 2026-12-12.
 
 Four of eight original project milestones completed
 after final repository verification and commit.
+
+## Week 5 - Fault Injection and Pipeline Resilience
+
+Completed: 2026-12-13
+
+### Implemented
+
+- Local source and warehouse database backups.
+- Persistent fault execution history in ops.fault_runs.
+- Python command-line fault injection tool.
+- Seven controlled fault scenarios.
+- Transaction rollback and source integrity verification.
+- End-to-end negative quantity and schema drift experiments.
+- Source restoration and pipeline recovery.
+- Nine additional automated integration tests.
+- Fault injection architecture and usage documentation.
+
+### Verified Results
+
+- Seven isolated fault scenarios behaved as expected.
+- Both end-to-end failure experiments passed.
+- All 41 automated tests passed.
+- All seven warehouse validation checks passed.
+- Source orders preserved: 3952.
+- Source order items preserved: 6865.
+- Warehouse fact records: 6865.
+- Recovered net revenue: 913020.94.
+
+### Next Milestone
+
+Week 6: Data quality monitoring, dbt transformations,
+persistent validation results, and anomaly detection.
