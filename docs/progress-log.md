@@ -135,3 +135,25 @@ Completed: 2026-12-13
 
 Week 6: Data quality monitoring, dbt transformations,
 persistent validation results, and anomaly detection.
+
+## Week 6 - Data Quality Monitoring and dbt
+
+### Implemented
+
+- Configured dbt with PostgreSQL.
+- Created four staging models and two analytical models.
+- Implemented generic and custom dbt data quality tests.
+- Created persistent quality run and result tables.
+- Implemented 16 warehouse monitoring checks.
+- Implemented four cross-database reconciliation checks.
+- Added statistical order volume and revenue anomaly detection.
+- Added freshness and late-arrival detection.
+- Integrated dbt and monitoring into Apache Airflow.
+- Isolated dbt dependencies inside the Airflow image.
+- Added 10 automated Python monitoring tests.
+- Implemented controlled monitoring failure and recovery experiments.
+- Documented architecture, execution and known limitations.
+
+### Next Milestone
+
+Week 7 - Metabase dashboards and pipeline observability.

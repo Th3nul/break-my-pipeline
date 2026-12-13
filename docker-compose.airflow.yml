@@ -26,6 +26,8 @@ x-airflow-common: &airflow-common
   volumes:
     - ./airflow/dags:/opt/airflow/dags:ro
     - ./pipeline:/opt/project/pipeline:ro
+    - ./monitor:/opt/project/monitor:ro
+    - ./dbt:/opt/project/dbt:ro
     - ./sql:/opt/project/sql:ro
     - airflow_logs:/opt/airflow/logs
   depends_on:

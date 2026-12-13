@@ -4,3 +4,9 @@ __pycache__/
 *.py[cod]
 # Local database backups
 backups/
+
+# dbt generated artifacts
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml

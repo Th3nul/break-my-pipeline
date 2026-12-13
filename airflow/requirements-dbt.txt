@@ -1,0 +1,7 @@
+dbt-core==1.10.0
+dbt-postgres==1.9.0
+dbt-adapters==1.16.3
+dbt-common==1.27.1
+dbt-extractor==0.6.0
+dbt-protos==1.0.615
+dbt-semantic-interfaces==0.8.5

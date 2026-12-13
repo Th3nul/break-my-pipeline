@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: fct_sales
+    description: Sales fact table at order item grain
+    columns:
+      - name: order_item_id
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        data_tests:
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+      - name: order_date
+        data_tests:
+          - not_null
+      - name: gross_amount
+        data_tests:
+          - not_null
+      - name: net_revenue
+        data_tests:
+          - not_null
+
+  - name: daily_sales
+    description: Daily aggregated sales metrics
+    columns:
+      - name: order_date
+        data_tests:
+          - unique
+          - not_null
+      - name: net_revenue
+        data_tests:
+          - not_null
