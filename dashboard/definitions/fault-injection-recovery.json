@@ -1,0 +1,412 @@
+{
+  "auto_apply_filters": true,
+  "cards": [
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT COUNT(*) AS total_fault_attempts\nFROM ops.fault_runs;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Total Fault Attempts",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 0,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 72,
+      "source_question_id": 75,
+      "sql_file": "queries/fault-injection-recovery/075-total-fault-attempts.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT COUNT(*) AS injected_faults\nFROM ops.fault_runs\nWHERE status = 'injected';"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Successfully Injected Faults",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 6,
+        "row": 0,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 73,
+      "source_question_id": 76,
+      "sql_file": "queries/fault-injection-recovery/076-successfully-injected-faults.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT COUNT(*) AS blocked_faults\nFROM ops.fault_runs\nWHERE status = 'blocked';"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Blocked Faults",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 12,
+        "row": 0,
+        "size_x": 12,
+        "size_y": 9
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 74,
+      "source_question_id": 77,
+      "sql_file": "queries/fault-injection-recovery/077-blocked-faults.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT COUNT(*) AS failed_attempts\nFROM ops.fault_runs\nWHERE status = 'failed';"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Failed Fault Attempts",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 3,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 75,
+      "source_question_id": 78,
+      "sql_file": "queries/fault-injection-recovery/078-failed-fault-attempts.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT ROUND(\n    100.0 * COUNT(*) FILTER (WHERE rolled_back)\n    / NULLIF(COUNT(*), 0),\n    2\n) AS rollback_rate\nFROM ops.fault_runs\nWHERE finished_at IS NOT NULL;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Fault Rollback Rate (%)",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 6,
+        "row": 3,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 76,
+      "source_question_id": 79,
+      "sql_file": "queries/fault-injection-recovery/079-fault-rollback-rate.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT ROUND(\n    AVG(EXTRACT(EPOCH FROM finished_at - started_at)),\n    3\n) AS average_execution_seconds\nFROM ops.fault_runs\nWHERE finished_at IS NOT NULL;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Average Fault Execution Time (Seconds)",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 6,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 77,
+      "source_question_id": 80,
+      "sql_file": "queries/fault-injection-recovery/080-average-fault-execution-time-seconds.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    fault_type,\n    COUNT(*) AS total_attempts\nFROM ops.fault_runs\nGROUP BY fault_type\nORDER BY total_attempts DESC;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "row",
+      "name": "Fault Type Distribution",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 9,
+        "size_x": 12,
+        "size_y": 6
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 78,
+      "source_question_id": 81,
+      "sql_file": "queries/fault-injection-recovery/081-fault-type-distribution.sql",
+      "visualization_settings": {
+        "graph.dimensions": [
+          "fault_type"
+        ],
+        "graph.metrics": [
+          "total_attempts"
+        ]
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    status,\n    COUNT(*) AS total\nFROM ops.fault_runs\nGROUP BY status\nORDER BY total DESC;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "pie",
+      "name": "Fault Injection Outcomes",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 12,
+        "row": 9,
+        "size_x": 12,
+        "size_y": 8
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 79,
+      "source_question_id": 82,
+      "sql_file": "queries/fault-injection-recovery/082-fault-injection-outcomes.sql",
+      "visualization_settings": {
+        "pie.dimension": [
+          "status"
+        ],
+        "pie.metric": "total"
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    started_at::date AS fault_date,\n    COUNT(*) FILTER (\n        WHERE status = 'injected'\n    ) AS injected,\n    COUNT(*) FILTER (\n        WHERE status = 'blocked'\n    ) AS blocked,\n    COUNT(*) FILTER (\n        WHERE status = 'failed'\n    ) AS failed\nFROM ops.fault_runs\nGROUP BY started_at::date\nORDER BY fault_date;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "bar",
+      "name": "Fault Injection History",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 15,
+        "size_x": 12,
+        "size_y": 6
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 81,
+      "source_question_id": 84,
+      "sql_file": "queries/fault-injection-recovery/084-fault-injection-history.sql",
+      "visualization_settings": {
+        "graph.dimensions": [
+          "fault_date"
+        ],
+        "graph.metrics": [
+          "injected",
+          "blocked",
+          "failed"
+        ],
+        "graph.x_axis.scale": "timeseries",
+        "timeline.excluded_timeline_event_ids": [],
+        "timeline.selected_timeline_ids": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    fault_type,\n    ROUND(\n        AVG(EXTRACT(EPOCH FROM finished_at - started_at)),\n        3\n    ) AS average_seconds\nFROM ops.fault_runs\nWHERE finished_at IS NOT NULL\nGROUP BY fault_type\nORDER BY average_seconds DESC;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "row",
+      "name": "Average Execution Time by Fault Type",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 12,
+        "row": 17,
+        "size_x": 12,
+        "size_y": 9
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 82,
+      "source_question_id": 85,
+      "sql_file": "queries/fault-injection-recovery/085-average-execution-time-by-fault-type.sql",
+      "visualization_settings": {
+        "graph.dimensions": [
+          "fault_type"
+        ],
+        "graph.metrics": [
+          "average_seconds"
+        ],
+        "table.cell_column": "fault_type",
+        "table.pivot": false,
+        "table.pivot_column": "average_seconds"
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    fault_id,\n    fault_type,\n    target_table,\n    description,\n    status,\n    affected_rows,\n    rolled_back,\n    started_at,\n    finished_at,\n    error_message\nFROM ops.fault_runs\nORDER BY started_at DESC\nLIMIT 30;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "table",
+      "name": "Recent Fault Experiments",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 21,
+        "size_x": 12,
+        "size_y": 9
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 84,
+      "source_question_id": 88,
+      "sql_file": "queries/fault-injection-recovery/088-recent-fault-experiments.sql",
+      "visualization_settings": {
+        "table.cell_column": "affected_rows",
+        "table.pivot": false,
+        "table.pivot_column": "rolled_back"
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    quality_run_id,\n    check_name,\n    category,\n    status,\n    observed_value,\n    expected_value,\n    checked_at,\n    message\nFROM ops.quality_results\nWHERE status IN ('fail', 'error')\nORDER BY checked_at DESC\nLIMIT 30;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "table",
+      "name": "Historical Data Quality Failures",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 12,
+        "row": 26,
+        "size_x": 12,
+        "size_y": 9
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 85,
+      "source_question_id": 89,
+      "sql_file": "queries/fault-injection-recovery/089-historical-data-quality-failures.sql",
+      "visualization_settings": {
+        "table.cell_column": "affected_rows",
+        "table.pivot": false,
+        "table.pivot_column": "rolled_back"
+      }
+    }
+  ],
+  "description": "Controlled fault injection experiments, database constraint enforcement, rollback verification and historical fault analysis.",
+  "name": "Fault Injection & Recovery",
+  "parameters": [],
+  "source_dashboard_id": 5,
+  "width": "fixed"
+}

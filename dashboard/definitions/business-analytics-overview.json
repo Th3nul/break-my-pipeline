@@ -1,0 +1,396 @@
+{
+  "auto_apply_filters": true,
+  "cards": [
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT ROUND(SUM(net_revenue), 2) AS net_revenue\nFROM mart.fact_sales;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Total Net Revenue",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 0,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 37,
+      "source_question_id": 40,
+      "sql_file": "queries/business-analytics-overview/040-total-net-revenue.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT COUNT(DISTINCT order_id) AS total_orders\nFROM mart.fact_sales;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Total Orders",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 6,
+        "row": 0,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 38,
+      "source_question_id": 41,
+      "sql_file": "queries/business-analytics-overview/041-total-orders.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT COUNT(DISTINCT order_id) AS completed_orders\nFROM mart.fact_sales\nWHERE status = 'completed';"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Completed Orders",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 12,
+        "row": 0,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 39,
+      "source_question_id": 42,
+      "sql_file": "queries/business-analytics-overview/042-completed-orders.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT ROUND(\n    SUM(net_revenue) /\n    NULLIF(COUNT(DISTINCT order_id), 0),\n    2\n) AS average_order_value\nFROM mart.fact_sales\nWHERE status = 'completed';"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Average Order Value",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 18,
+        "row": 0,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 40,
+      "source_question_id": 43,
+      "sql_file": "queries/business-analytics-overview/043-average-order-value.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT ROUND(\n    100.0 *\n    COUNT(DISTINCT order_id)\n        FILTER (WHERE status = 'refunded')\n    / NULLIF(COUNT(DISTINCT order_id), 0),\n    2\n) AS refund_rate\nFROM mart.fact_sales;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Refund Rate (%)",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 3,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 41,
+      "source_question_id": 44,
+      "sql_file": "queries/business-analytics-overview/044-refund-rate.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    p.product_name,\n    ROUND(SUM(f.net_revenue), 2) AS revenue\nFROM mart.fact_sales f\nJOIN mart.dim_product p\n    ON f.product_id = p.product_id\nWHERE f.status = 'completed'\nGROUP BY p.product_id, p.product_name\nORDER BY revenue DESC\nLIMIT 10;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "bar",
+      "name": "Top 10 Products by Revenue",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 12,
+        "row": 3,
+        "size_x": 12,
+        "size_y": 6
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 42,
+      "source_question_id": 48,
+      "sql_file": "queries/business-analytics-overview/048-top-10-products-by-revenue.sql",
+      "visualization_settings": {
+        "graph.dimensions": [
+          "product_name"
+        ],
+        "graph.metrics": [
+          "revenue"
+        ],
+        "graph.x_axis.scale": "ordinal",
+        "timeline.excluded_timeline_event_ids": [],
+        "timeline.selected_timeline_ids": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    p.category,\n    ROUND(SUM(f.net_revenue), 2) AS revenue\nFROM mart.fact_sales f\nJOIN mart.dim_product p\n    ON f.product_id = p.product_id\nGROUP BY p.category\nORDER BY revenue DESC;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "bar",
+      "name": "Revenue by Product Category",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 6,
+        "size_x": 12,
+        "size_y": 6
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 43,
+      "source_question_id": 49,
+      "sql_file": "queries/business-analytics-overview/049-revenue-by-product-category.sql",
+      "visualization_settings": {
+        "graph.dimensions": [
+          "category"
+        ],
+        "graph.metrics": [
+          "revenue"
+        ],
+        "graph.x_axis.scale": "ordinal",
+        "timeline.excluded_timeline_event_ids": [],
+        "timeline.selected_timeline_ids": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    status,\n    COUNT(DISTINCT order_id) AS order_count\nFROM mart.fact_sales\nGROUP BY status\nORDER BY order_count DESC;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "pie",
+      "name": "Order Status Distribution",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 12,
+        "row": 9,
+        "size_x": 12,
+        "size_y": 8
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 44,
+      "source_question_id": 47,
+      "sql_file": "queries/business-analytics-overview/047-order-status-distribution.sql",
+      "visualization_settings": {
+        "pie.dimension": [
+          "status"
+        ],
+        "pie.metric": "order_count"
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    order_date,\n    net_revenue\nFROM analytics.daily_sales\nORDER BY order_date;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "line",
+      "name": "Daily Revenue Trend",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 12,
+        "size_x": 12,
+        "size_y": 6
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 45,
+      "source_question_id": 45,
+      "sql_file": "queries/business-analytics-overview/045-daily-revenue-trend.sql",
+      "visualization_settings": {
+        "graph.dimensions": [
+          "order_date"
+        ],
+        "graph.metrics": [
+          "net_revenue"
+        ],
+        "graph.x_axis.scale": "timeseries",
+        "timeline.excluded_timeline_event_ids": [],
+        "timeline.selected_timeline_ids": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    d.full_date AS order_date,\n    COUNT(DISTINCT f.order_id)\n        FILTER (WHERE f.status = 'refunded')\n        AS refunded_orders,\n    COUNT(DISTINCT f.order_id)\n        FILTER (WHERE f.status = 'cancelled')\n        AS cancelled_orders\nFROM mart.fact_sales f\nJOIN mart.dim_date d\n    ON f.date_key = d.date_key\nGROUP BY d.full_date\nORDER BY d.full_date;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "line",
+      "name": "Daily Refund and Cancellation Trends",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 12,
+        "row": 17,
+        "size_x": 12,
+        "size_y": 6
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 46,
+      "source_question_id": 50,
+      "sql_file": "queries/business-analytics-overview/050-daily-refund-and-cancellation-trends.sql",
+      "visualization_settings": {
+        "graph.dimensions": [
+          "order_date"
+        ],
+        "graph.metrics": [
+          "refunded_orders",
+          "cancelled_orders"
+        ],
+        "graph.x_axis.scale": "timeseries",
+        "timeline.excluded_timeline_event_ids": [],
+        "timeline.selected_timeline_ids": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    order_date,\n    total_orders,\n    completed_orders\nFROM analytics.daily_sales\nORDER BY order_date;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "line",
+      "name": "Daily Order Volume",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 18,
+        "size_x": 12,
+        "size_y": 6
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 83,
+      "source_question_id": 46,
+      "sql_file": "queries/business-analytics-overview/046-daily-order-volume.sql",
+      "visualization_settings": {
+        "graph.dimensions": [
+          "order_date"
+        ],
+        "graph.metrics": [
+          "total_orders",
+          "completed_orders"
+        ],
+        "graph.x_axis.scale": "timeseries",
+        "timeline.excluded_timeline_event_ids": [],
+        "timeline.selected_timeline_ids": []
+      }
+    }
+  ],
+  "description": "E-commerce revenue, order performance, product analytics and sales trends.",
+  "name": "Business Analytics Overview",
+  "parameters": [],
+  "source_dashboard_id": 2,
+  "width": "fixed"
+}

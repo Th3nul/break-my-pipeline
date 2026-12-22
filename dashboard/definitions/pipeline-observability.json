@@ -1,0 +1,382 @@
+{
+  "auto_apply_filters": true,
+  "cards": [
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT COUNT(*) AS total_runs\nFROM ops.pipeline_runs;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Total Pipeline Runs",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 0,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 47,
+      "source_question_id": 51,
+      "sql_file": "queries/pipeline-observability/051-total-pipeline-runs.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT COUNT(*) AS successful_runs\nFROM ops.pipeline_runs\nWHERE status = 'success';"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Successful Pipeline Runs",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 6,
+        "row": 0,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 48,
+      "source_question_id": 52,
+      "sql_file": "queries/pipeline-observability/052-successful-pipeline-runs.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT COUNT(*) AS failed_runs\nFROM ops.pipeline_runs\nWHERE status = 'failed';"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Failed Pipeline Runs",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 12,
+        "row": 0,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 49,
+      "source_question_id": 53,
+      "sql_file": "queries/pipeline-observability/053-failed-pipeline-runs.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT ROUND(\n    100.0 * COUNT(*) FILTER (WHERE status = 'success')\n    / NULLIF(COUNT(*) FILTER (\n        WHERE status IN ('success', 'failed')\n    ), 0),\n    2\n) AS success_rate\nFROM ops.pipeline_runs;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Pipeline Success Rate (%)",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 18,
+        "row": 0,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 50,
+      "source_question_id": 54,
+      "sql_file": "queries/pipeline-observability/054-pipeline-success-rate.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT ROUND(\n    AVG(EXTRACT(EPOCH FROM (finished_at - started_at))),\n    2\n) AS average_duration_seconds\nFROM ops.pipeline_runs\nWHERE status = 'success';"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Average Execution Time (Seconds)",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 3,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 51,
+      "source_question_id": 55,
+      "sql_file": "queries/pipeline-observability/055-average-execution-time-seconds.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    started_at::date AS run_date,\n    COUNT(*) FILTER (\n        WHERE status = 'success'\n    ) AS successful_runs,\n    COUNT(*) FILTER (\n        WHERE status = 'failed'\n    ) AS failed_runs\nFROM ops.pipeline_runs\nGROUP BY started_at::date\nORDER BY run_date;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "bar",
+      "name": "Daily Pipeline Executions",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 6,
+        "row": 3,
+        "size_x": 12,
+        "size_y": 6
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 52,
+      "source_question_id": 59,
+      "sql_file": "queries/pipeline-observability/059-daily-pipeline-executions.sql",
+      "visualization_settings": {
+        "graph.dimensions": [
+          "run_date"
+        ],
+        "graph.metrics": [
+          "successful_runs",
+          "failed_runs"
+        ],
+        "graph.x_axis.scale": "timeseries",
+        "timeline.excluded_timeline_event_ids": [],
+        "timeline.selected_timeline_ids": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT ROUND(\n    EXTRACT(EPOCH FROM (\n        NOW() - MAX(finished_at)\n    )) / 60,\n    2\n) AS minutes_since_last_success\nFROM ops.pipeline_runs\nWHERE status = 'success';"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Pipeline Freshness",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 18,
+        "row": 3,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 54,
+      "source_question_id": 61,
+      "sql_file": "queries/pipeline-observability/061-pipeline-freshness.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    run_id,\n    ROUND(\n        EXTRACT(EPOCH FROM (finished_at - started_at)),\n        2\n    ) AS duration_seconds\nFROM ops.pipeline_runs\nWHERE finished_at IS NOT NULL\nORDER BY run_id;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "line",
+      "name": "Pipeline Execution Duration",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 9,
+        "size_x": 12,
+        "size_y": 6
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 53,
+      "source_question_id": 57,
+      "sql_file": "queries/pipeline-observability/057-pipeline-execution-duration.sql",
+      "visualization_settings": {
+        "graph.dimensions": [
+          "run_id"
+        ],
+        "graph.metrics": [
+          "duration_seconds"
+        ],
+        "graph.x_axis.scale": "linear",
+        "timeline.excluded_timeline_event_ids": [],
+        "timeline.selected_timeline_ids": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    status,\n    COUNT(*) AS run_count\nFROM ops.pipeline_runs\nGROUP BY status\nORDER BY run_count DESC;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "pie",
+      "name": "Pipeline Run Status Distribution",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 12,
+        "row": 9,
+        "size_x": 12,
+        "size_y": 8
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 55,
+      "source_question_id": 56,
+      "sql_file": "queries/pipeline-observability/056-pipeline-run-status-distribution.sql",
+      "visualization_settings": {
+        "pie.dimension": [
+          "status"
+        ],
+        "pie.metric": "run_count"
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    run_id,\n    pipeline_name,\n    started_at,\n    finished_at,\n    error_message\nFROM ops.pipeline_runs\nWHERE status = 'failed'\nORDER BY started_at DESC\nLIMIT 20;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "table",
+      "name": "Recent Pipeline Failures",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 15,
+        "size_x": 12,
+        "size_y": 9
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 57,
+      "source_question_id": 60,
+      "sql_file": "queries/pipeline-observability/060-recent-pipeline-failures.sql",
+      "visualization_settings": {
+        "table.cell_column": "error_message",
+        "table.pivot": false,
+        "table.pivot_column": "pipeline_name"
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    run_id,\n    rows_extracted,\n    rows_loaded\nFROM ops.pipeline_runs\nWHERE status = 'success'\nORDER BY run_id;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "line",
+      "name": "Rows Extracted vs Loaded",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 12,
+        "row": 17,
+        "size_x": 12,
+        "size_y": 6
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 58,
+      "source_question_id": 58,
+      "sql_file": "queries/pipeline-observability/058-rows-extracted-vs-loaded.sql",
+      "visualization_settings": {
+        "graph.dimensions": [
+          "run_id"
+        ],
+        "graph.metrics": [
+          "rows_extracted",
+          "rows_loaded"
+        ],
+        "graph.x_axis.scale": "linear",
+        "timeline.excluded_timeline_event_ids": [],
+        "timeline.selected_timeline_ids": []
+      }
+    }
+  ],
+  "description": "ETL execution history, pipeline reliability, processing throughput, latency and failure monitoring.",
+  "name": "Pipeline Observability",
+  "parameters": [],
+  "source_dashboard_id": 3,
+  "width": "fixed"
+}

@@ -1,0 +1,412 @@
+{
+  "auto_apply_filters": true,
+  "cards": [
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT COUNT(*) AS total_checks\nFROM ops.quality_results;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Total Quality Checks",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 0,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 59,
+      "source_question_id": 62,
+      "sql_file": "queries/data-quality-monitoring/062-total-quality-checks.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT COUNT(*) AS passed_checks\nFROM ops.quality_results\nWHERE status = 'pass';"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Passed Quality Checks",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 6,
+        "row": 0,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 60,
+      "source_question_id": 63,
+      "sql_file": "queries/data-quality-monitoring/063-passed-quality-checks.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT COUNT(*) AS failed_checks\nFROM ops.quality_results\nWHERE status IN ('fail', 'error');"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Failed Quality Checks",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 12,
+        "row": 0,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 61,
+      "source_question_id": 64,
+      "sql_file": "queries/data-quality-monitoring/064-failed-quality-checks.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT COUNT(*) AS warning_checks\nFROM ops.quality_results\nWHERE status = 'warn';"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Quality Warnings",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 18,
+        "row": 0,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 62,
+      "source_question_id": 65,
+      "sql_file": "queries/data-quality-monitoring/065-quality-warnings.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT ROUND(\n    100.0 * COUNT(*) FILTER (WHERE status = 'pass')\n    / NULLIF(COUNT(*), 0),\n    2\n) AS quality_pass_rate\nFROM ops.quality_results;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Overall Quality Pass Rate (%)",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 3,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 63,
+      "source_question_id": 66,
+      "sql_file": "queries/data-quality-monitoring/066-overall-quality-pass-rate.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT ROUND(\n    100.0 * q.passed_checks /\n    NULLIF(\n        q.passed_checks\n        + q.failed_checks\n        + q.warning_checks,\n        0\n    ),\n    2\n) AS latest_quality_score\nFROM ops.quality_runs q\nWHERE q.finished_at IS NOT NULL\nAND EXISTS (\n    SELECT 1\n    FROM ops.quality_results r\n    WHERE r.quality_run_id = q.quality_run_id\n    AND r.category <> 'reconciliation'\n)\nORDER BY q.quality_run_id DESC\nLIMIT 1;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "scalar",
+      "name": "Latest Warehouse Quality Score (%)",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 6,
+        "row": 3,
+        "size_x": 6,
+        "size_y": 3
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 64,
+      "source_question_id": 67,
+      "sql_file": "queries/data-quality-monitoring/067-latest-warehouse-quality-score.sql",
+      "visualization_settings": {
+        "scalar.segments": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    status,\n    COUNT(*) AS check_count\nFROM ops.quality_results\nGROUP BY status\nORDER BY check_count DESC;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "pie",
+      "name": "Quality Check Status Distribution",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 12,
+        "row": 3,
+        "size_x": 12,
+        "size_y": 8
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 65,
+      "source_question_id": 68,
+      "sql_file": "queries/data-quality-monitoring/068-quality-check-status-distribution.sql",
+      "visualization_settings": {
+        "pie.dimension": [
+          "status"
+        ],
+        "pie.metric": "check_count"
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    q.quality_run_id,\n    ROUND(\n        100.0 * q.passed_checks /\n        NULLIF(\n            q.passed_checks\n            + q.failed_checks\n            + q.warning_checks,\n            0\n        ),\n        2\n    ) AS quality_score\nFROM ops.quality_runs q\nWHERE q.finished_at IS NOT NULL\nAND EXISTS (\n    SELECT 1\n    FROM ops.quality_results r\n    WHERE r.quality_run_id = q.quality_run_id\n    AND r.category <> 'reconciliation'\n)\nORDER BY q.quality_run_id;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "line",
+      "name": "Warehouse Quality Trend",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 6,
+        "size_x": 12,
+        "size_y": 6
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 66,
+      "source_question_id": 69,
+      "sql_file": "queries/data-quality-monitoring/069-warehouse-quality-trend.sql",
+      "visualization_settings": {
+        "graph.dimensions": [
+          "quality_run_id"
+        ],
+        "graph.metrics": [
+          "quality_score"
+        ],
+        "graph.x_axis.scale": "linear",
+        "timeline.excluded_timeline_event_ids": [],
+        "timeline.selected_timeline_ids": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    check_name,\n    COUNT(*) AS failure_count\nFROM ops.quality_results\nWHERE status IN ('fail', 'error')\nGROUP BY check_name\nORDER BY failure_count DESC;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "row",
+      "name": "Failures by Quality Check",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 12,
+        "row": 11,
+        "size_x": 12,
+        "size_y": 6
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 67,
+      "source_question_id": 70,
+      "sql_file": "queries/data-quality-monitoring/070-failures-by-quality-check.sql",
+      "visualization_settings": {
+        "graph.dimensions": [
+          "check_name"
+        ],
+        "graph.metrics": [
+          "failure_count"
+        ]
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    checked_at::date AS check_date,\n    COUNT(*) FILTER (\n        WHERE status = 'pass'\n    ) AS passed,\n    COUNT(*) FILTER (\n        WHERE status IN ('fail', 'error')\n    ) AS failed,\n    COUNT(*) FILTER (\n        WHERE status = 'warn'\n    ) AS warnings\nFROM ops.quality_results\nGROUP BY checked_at::date\nORDER BY check_date;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "bar",
+      "name": "Daily Quality Check Results",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 12,
+        "size_x": 12,
+        "size_y": 6
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 68,
+      "source_question_id": 71,
+      "sql_file": "queries/data-quality-monitoring/071-daily-quality-check-results.sql",
+      "visualization_settings": {
+        "graph.dimensions": [
+          "check_date"
+        ],
+        "graph.metrics": [
+          "passed",
+          "failed",
+          "warnings"
+        ],
+        "graph.x_axis.scale": "timeseries",
+        "timeline.excluded_timeline_event_ids": [],
+        "timeline.selected_timeline_ids": []
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    quality_run_id,\n    checked_at,\n    check_name,\n    category,\n    severity,\n    status,\n    observed_value,\n    expected_value,\n    message\nFROM ops.quality_results\nWHERE status IN ('fail', 'warn', 'error')\nORDER BY checked_at DESC\nLIMIT 30;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "table",
+      "name": "Recent Quality Alerts",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 12,
+        "row": 17,
+        "size_x": 12,
+        "size_y": 9
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 69,
+      "source_question_id": 72,
+      "sql_file": "queries/data-quality-monitoring/072-recent-quality-alerts.sql",
+      "visualization_settings": {
+        "table.cell_column": "expected_value",
+        "table.pivot": false,
+        "table.pivot_column": "observed_value"
+      }
+    },
+    {
+      "dashboard_visualization_settings": {},
+      "database": "warehouse",
+      "dataset_query": {
+        "lib/type": "mbql/query",
+        "stages": [
+          {
+            "lib/type": "mbql.stage/native",
+            "native": "SELECT\n    check_name,\n    status,\n    observed_value,\n    expected_value,\n    checked_at\nFROM ops.quality_results\nWHERE category = 'reconciliation'\nAND quality_run_id = (\n    SELECT MAX(q.quality_run_id)\n    FROM ops.quality_runs q\n    JOIN ops.quality_results r\n        ON r.quality_run_id = q.quality_run_id\n    WHERE r.category = 'reconciliation'\n    AND q.finished_at IS NOT NULL\n)\nORDER BY check_name;"
+          }
+        ]
+      },
+      "description": null,
+      "display": "table",
+      "name": "Latest Source Reconciliation",
+      "parameter_mappings": [],
+      "parameters": [],
+      "position": {
+        "col": 0,
+        "row": 18,
+        "size_x": 12,
+        "size_y": 9
+      },
+      "question_parameter_mappings": [],
+      "source_dashboard_card_id": 71,
+      "source_question_id": 74,
+      "sql_file": "queries/data-quality-monitoring/074-latest-source-reconciliation.sql",
+      "visualization_settings": {
+        "table.cell_column": "observed_value",
+        "table.pivot": false,
+        "table.pivot_column": "status"
+      }
+    }
+  ],
+  "description": "Automated data quality monitoring, anomaly detection, historical alerts and source reconciliation.",
+  "name": "Data Quality Monitoring",
+  "parameters": [],
+  "source_dashboard_id": 4,
+  "width": "fixed"
+}

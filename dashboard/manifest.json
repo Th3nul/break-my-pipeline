@@ -1,0 +1,29 @@
+{
+  "card_count": 46,
+  "dashboard_count": 4,
+  "dashboards": [
+    {
+      "card_count": 11,
+      "definition": "definitions/business-analytics-overview.json",
+      "name": "Business Analytics Overview"
+    },
+    {
+      "card_count": 12,
+      "definition": "definitions/data-quality-monitoring.json",
+      "name": "Data Quality Monitoring"
+    },
+    {
+      "card_count": 12,
+      "definition": "definitions/fault-injection-recovery.json",
+      "name": "Fault Injection & Recovery"
+    },
+    {
+      "card_count": 11,
+      "definition": "definitions/pipeline-observability.json",
+      "name": "Pipeline Observability"
+    }
+  ],
+  "database": "warehouse",
+  "format_version": 1,
+  "sql_file_count": 46
+}

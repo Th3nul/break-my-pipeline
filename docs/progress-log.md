@@ -157,3 +157,46 @@ persistent validation results, and anomaly detection.
 ### Next Milestone
 
 Week 7 - Metabase dashboards and pipeline observability.
+
+## Week 7 - Analytics and Observability
+
+### Implemented
+
+- Deployed Metabase with persistent PostgreSQL metadata.
+- Configured separate application and warehouse reader roles.
+- Restricted analytical access to approved relations.
+- Built four project dashboards containing 46 cards.
+- Added business, pipeline, quality and fault visualizations.
+- Verified dashboard metadata persistence across restart.
+- Created a private metadata database backup.
+- Resolved dbt table-rebuild permission loss using post-hooks.
+- Implemented automated dashboard SQL and JSON export.
+- Added structural and deterministic export validation.
+- Executed all exported SQL queries as the restricted reader.
+- Implemented secure secret initialization.
+- Automated database provisioning and service startup.
+- Documented architecture, security and reconstruction.
+
+### Verification Results
+
+| Check | Result |
+|---|---|
+| Project dashboards | 4 |
+| Dashboard cards | 46 |
+| Exported SQL queries | 46 |
+| SQL execution tests | 46 passed, 0 failed |
+| Dashboard JSON definitions | 4 |
+| Deterministic export | Passed |
+| Sensitive-pattern scan | 0 findings across 51 files |
+| Existing credential preservation | Passed |
+| Database provisioning idempotency | Passed |
+| Unified Metabase startup | Passed |
+| Metadata backup archive readability | Passed |
+
+### Outstanding Integration Checks
+
+- Fresh-install dashboard reconstruction.
+- Full metadata backup restoration.
+- Browser-level dashboard rendering verification.
+- Airflow execution of updated dbt permission hooks.
+- Final end-to-end pipeline regression testing.
